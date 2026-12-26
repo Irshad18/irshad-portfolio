@@ -892,51 +892,51 @@ const CAREER_OS_DATA = {
     roadmap: [
         {
             phase: 1,
-            title: "PHASE 1 — FOUNDATION",
-            badge: "In Progress",
+            title: "STAGE 1 · MONTH 1 — PYTHON & GIT",
+            badge: "Job Sprint · P0",
             badgeClass: "phase-active",
-            skills: ["Python", "SQL", "Git/GitHub", "REST APIs", "Postman", "Oracle SQL"],
-            description: "Solidifying core programming, relational query optimization, version control, and enterprise API communication standards."
+            skills: ["Python", "uv", "httpx", "pandas", "pytest", "Git/GitHub"],
+            description: "Production Python scripting, nested JSON parsing, Excel/PDF automation, unit testing with pytest, and clean Git PR workflows."
         },
         {
             phase: 2,
-            title: "PHASE 2 — ORACLE + BACKEND",
-            badge: "In Progress",
+            title: "STAGE 1 · MONTH 2 — SQL, POSTMAN & FASTAPI",
+            badge: "Job Sprint · P0",
             badgeClass: "phase-active",
-            skills: ["PL/SQL", "Oracle APEX", "FastAPI", "PostgreSQL", "Database Design"],
-            description: "Connecting enterprise Oracle databases with asynchronous Python backend services and relational schema design."
+            skills: ["SQL", "PostgreSQL", "DBeaver", "Postman", "REST APIs", "FastAPI"],
+            description: "Intermediate SQL (Joins, CTEs, Window Functions), Postman collections/auth testing, and building typed CRUD REST APIs with FastAPI."
         },
         {
             phase: 3,
-            title: "PHASE 3 — GENERATIVE AI",
-            badge: "Active Sprints",
+            title: "STAGE 1 · MONTH 3 — LLMs, TOOL CALLING, MCP & RAG",
+            badge: "Job Sprint · P0",
             badgeClass: "phase-upcoming",
-            skills: ["LLMs", "Prompt Engineering", "LLM APIs", "Embeddings", "Vector Databases", "RAG"],
-            description: "Mastering Large Language Model fundamentals, structured prompt engineering, semantic embeddings, and context-aware RAG pipelines."
+            skills: ["Ollama", "Gemini API", "Structured JSON", "Tool Calling", "MCP", "RAG (pgvector)"],
+            description: "Calling local & cloud LLMs in Python, Vision/PDF extraction, Tool Calling, Model Context Protocol (MCP), and production RAG in PostgreSQL pgvector."
         },
         {
             phase: 4,
-            title: "PHASE 4 — AGENTIC AI",
-            badge: "Next Horizon",
+            title: "STAGE 1 · MONTH 4 — AI AGENTS, n8n & CI/CD",
+            badge: "Job Sprint · P0",
             badgeClass: "phase-horizon",
-            skills: ["Tool Calling", "AI Agents", "Memory", "Human-in-the-loop", "MCP", "Agent Evaluation"],
-            description: "Building autonomous agents capable of dynamic reasoning, external tool execution, state management, and self-correction loops."
+            skills: ["AI Agents", "Guardrails & HITL", "n8n Workflows", "Docker", "GitHub Actions CI/CD"],
+            description: "Autonomous multi-step AI agents with retries, visual n8n webhook orchestrations, containerization with Docker, and automated GitHub Actions CI/CD."
         },
         {
             phase: 5,
-            title: "PHASE 5 — INTELLIGENT AUTOMATION",
-            badge: "Synthesis Goal",
+            title: "STAGE 2 · MONTH 5–6 — WEBSITES & MICRO-PRODUCT",
+            badge: "Income & Scale · P2",
             badgeClass: "phase-synthesis",
-            skills: ["AI", "Python", "FastAPI", "APEX", "Oracle", "PostgreSQL", "REST APIs", "UiPath"],
-            description: "The convergence point: unifying deterministic enterprise RPA reliability with cognitive AI decision systems."
+            skills: ["Next.js", "Tailwind CSS", "Supabase", "Vercel", "Client Websites", "Micro-SaaS"],
+            description: "Shipping fast client websites and validating a niche back-office AI micro-product with live cloud PostgreSQL and automated Vercel deployments."
         },
         {
             phase: 6,
-            title: "PHASE 6 — PRODUCTION ENGINEERING",
-            badge: "Hardening",
+            title: "STAGE 2 · MONTH 7–8 — SENIOR SCALE & CLOUD",
+            badge: "Hardening · P2",
             badgeClass: "phase-production",
-            skills: ["Docker", "Cloud", "CI/CD", "Testing", "Security", "Monitoring", "System Design"],
-            description: "Packaging, containerizing, and orchestrating scalable, secure cloud-native automation microservices with automated pipelines."
+            skills: ["System Design", "Cloud (AWS/OCI)", "AI Security", "Monitoring", "Mock Interviews"],
+            description: "Deepening cloud architecture, AI security/PII governance, production observability, and executive system design mastery."
         }
     ],
 

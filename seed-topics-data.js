@@ -256,6 +256,46 @@ const SEED_SKILLS = [
         "current_level": 0,
         "target_level": 80,
         "active": true
+    },
+    {
+        "id": "postman",
+        "name": "Postman & API Testing",
+        "category": "APIs & Backend",
+        "description": "Hands-on REST & HTTPS endpoint testing, collections, environments, auth tokens, pre-request scripts, and automated API assertions.",
+        "priority": "P0 - Critical",
+        "current_level": 0,
+        "target_level": 85,
+        "active": true
+    },
+    {
+        "id": "cicd",
+        "name": "CI/CD & GitHub Actions",
+        "category": "DevOps & Cloud",
+        "description": "Automated linting (ruff), pytest runs, Docker image builds, secrets management, and continuous deployment to Vercel and cloud targets.",
+        "priority": "P0 - Critical",
+        "current_level": 0,
+        "target_level": 80,
+        "active": true
+    },
+    {
+        "id": "n8n",
+        "name": "n8n AI Workflows",
+        "category": "AI Agents",
+        "description": "Self-hosted visual API & AI workflow orchestration, webhook triggers, LLM agent nodes, and SMB automation pipelines.",
+        "priority": "P0 - Critical",
+        "current_level": 0,
+        "target_level": 80,
+        "active": true
+    },
+    {
+        "id": "web_shipping",
+        "name": "Web Shipping (Next.js & Vercel)",
+        "category": "Software Engineering",
+        "description": "Building responsive client websites and micro-SaaS MVPs with Next.js, Tailwind CSS, Supabase PostgreSQL, and Vercel deployments.",
+        "priority": "P2 - Medium",
+        "current_level": 0,
+        "target_level": 75,
+        "active": true
     }
 ];
 
@@ -5039,6 +5079,36 @@ const SEED_TOPICS = {
             "subtopic": "Audit & Evaluation",
             "completed": false
         }
+    ],
+    "postman": [
+        { "title": "HTTP Methods (GET, POST, PUT, PATCH, DELETE)", "description": "Inspect status codes, headers, query params, and JSON request/response bodies.", "sequence": 1, "difficulty": "Beginner", "priority": "P0 - Critical", "required": true, "skill_id": "postman", "subtopic": "API Basics", "completed": false },
+        { "title": "Collections & Folders", "description": "Organize reusable API suites per service and export/share collections in Git.", "sequence": 2, "difficulty": "Beginner", "priority": "P0 - Critical", "required": true, "skill_id": "postman", "subtopic": "Workflow", "completed": false },
+        { "title": "Environments & Variables", "description": "Switch cleanly between local, staging, and prod base URLs and tokens.", "sequence": 3, "difficulty": "Intermediate", "priority": "P0 - Critical", "required": true, "skill_id": "postman", "subtopic": "Workflow", "completed": false },
+        { "title": "Auth (Bearer Tokens, API Keys, OAuth2)", "description": "Authenticate secured REST & HTTPS endpoints properly.", "sequence": 4, "difficulty": "Intermediate", "priority": "P0 - Critical", "required": true, "skill_id": "postman", "subtopic": "Security", "completed": false },
+        { "title": "Automated Assertions & Pre-request Scripts", "description": "Validate status codes, JSON schemas, and chain token extraction across requests.", "sequence": 5, "difficulty": "Intermediate", "priority": "P1 - High", "required": true, "skill_id": "postman", "subtopic": "Testing", "completed": false },
+        { "title": "Testing Local FastAPI & Webhook Endpoints", "description": "Debug FastAPI CRUD routes, file uploads, and n8n webhook payloads.", "sequence": 6, "difficulty": "Intermediate", "priority": "P0 - Critical", "required": true, "skill_id": "postman", "subtopic": "Practice", "completed": false }
+    ],
+    "cicd": [
+        { "title": "CI/CD Fundamentals & Pipeline Stages", "description": "Understand Continuous Integration (lint/test/build) vs Continuous Deployment.", "sequence": 1, "difficulty": "Beginner", "priority": "P0 - Critical", "required": true, "skill_id": "cicd", "subtopic": "Foundations", "completed": false },
+        { "title": "GitHub Actions YAML Workflows", "description": "Configure triggers (push, pull_request), jobs, steps, and matrix runners.", "sequence": 2, "difficulty": "Intermediate", "priority": "P0 - Critical", "required": true, "skill_id": "cicd", "subtopic": "GitHub Actions", "completed": false },
+        { "title": "Automated Python Linting & Pytest in CI", "description": "Run uv sync, ruff check, and pytest automatically on every Pull Request.", "sequence": 3, "difficulty": "Intermediate", "priority": "P0 - Critical", "required": true, "skill_id": "cicd", "subtopic": "Testing", "completed": false },
+        { "title": "Docker Image Build & Registry Push in CI", "description": "Build and tag container images cleanly inside GitHub Actions.", "sequence": 4, "difficulty": "Intermediate", "priority": "P1 - High", "required": true, "skill_id": "cicd", "subtopic": "Containers", "completed": false },
+        { "title": "Secrets & Environment Variables Management", "description": "Store API keys and DB URLs safely in GitHub Secrets & Vercel Env Vars.", "sequence": 5, "difficulty": "Intermediate", "priority": "P0 - Critical", "required": true, "skill_id": "cicd", "subtopic": "Security", "completed": false },
+        { "title": "Automated Vercel & Cloud Deployments", "description": "Preview deployments per PR and zero-downtime main branch releases.", "sequence": 6, "difficulty": "Intermediate", "priority": "P1 - High", "required": true, "skill_id": "cicd", "subtopic": "Deployment", "completed": false }
+    ],
+    "n8n": [
+        { "title": "Self-Hosted n8n in Docker & Credentials", "description": "Run n8n cleanly on localhost:5678 and configure API credentials securely.", "sequence": 1, "difficulty": "Beginner", "priority": "P0 - Critical", "required": true, "skill_id": "n8n", "subtopic": "Setup", "completed": false },
+        { "title": "Webhooks, HTTP Request & JSON Mapping", "description": "Trigger flows via webhooks, transform JSON payloads, and call FastAPI endpoints.", "sequence": 2, "difficulty": "Beginner", "priority": "P0 - Critical", "required": true, "skill_id": "n8n", "subtopic": "Core Nodes", "completed": false },
+        { "title": "Branching, Loops & Error Workflows", "description": "Handle retries, exception routing, and automated failure alerts.", "sequence": 3, "difficulty": "Intermediate", "priority": "P0 - Critical", "required": true, "skill_id": "n8n", "subtopic": "Reliability", "completed": false },
+        { "title": "n8n AI Agent & LLM Nodes (Gemini / Ollama)", "description": "Build visual AI agent pipelines with tool calling and memory.", "sequence": 4, "difficulty": "Intermediate", "priority": "P0 - Critical", "required": true, "skill_id": "n8n", "subtopic": "AI Automation", "completed": false },
+        { "title": "Email, PDF, Google Sheets & Slack/WhatsApp Flows", "description": "Automate real SMB back-office tasks end-to-end.", "sequence": 5, "difficulty": "Intermediate", "priority": "P1 - High", "required": true, "skill_id": "n8n", "subtopic": "Business Flows", "completed": false }
+    ],
+    "web_shipping": [
+        { "title": "React & Next.js App Router Fundamentals", "description": "Components, state, client/server boundaries, and clean folder structure.", "sequence": 1, "difficulty": "Beginner", "priority": "P2 - Medium", "required": true, "skill_id": "web_shipping", "subtopic": "Frontend", "completed": false },
+        { "title": "Responsive UI with Tailwind CSS", "description": "Design mobile-first landing pages, dashboards, and forms fast.", "sequence": 2, "difficulty": "Beginner", "priority": "P2 - Medium", "required": true, "skill_id": "web_shipping", "subtopic": "Styling", "completed": false },
+        { "title": "Supabase PostgreSQL & Auth Integration", "description": "Connect live cloud database tables, RLS policies, and user login.", "sequence": 3, "difficulty": "Intermediate", "priority": "P2 - Medium", "required": true, "skill_id": "web_shipping", "subtopic": "Full-Stack", "completed": false },
+        { "title": "Vercel Hosting, Custom Domains & Analytics", "description": "Ship production web apps and client sites with automated CI/CD.", "sequence": 4, "difficulty": "Beginner", "priority": "P2 - Medium", "required": true, "skill_id": "web_shipping", "subtopic": "Deployment", "completed": false },
+        { "title": "MVP Validation & Client Delivery Workflow", "description": "Scope, price, ship, and iterate on client websites or micro-SaaS products.", "sequence": 5, "difficulty": "Intermediate", "priority": "P2 - Medium", "required": true, "skill_id": "web_shipping", "subtopic": "Product", "completed": false }
     ]
 };
 
@@ -5267,6 +5337,60 @@ const SEED_PROJECTS = [
                 "sequence": 5,
                 "completed": false
             }
+        ]
+    },
+    {
+        "id": "proj_order_api",
+        "name": "Order & Operations REST API + Postman Suite",
+        "description": "Stage 1 (Month 2): Production CRUD FastAPI service backed by PostgreSQL (DBeaver), SQL analytics queries, and a full exported Postman test collection.",
+        "status": "Planning",
+        "priority": "P0 - Critical",
+        "progress": 0,
+        "github_url": "https://github.com/Irshad18/order-ops-fastapi",
+        "live_url": "",
+        "primary_skills": ["python", "sql", "postgresql", "rest_apis", "fastapi", "postman"],
+        "tasks": [
+            { "title": "Design PostgreSQL orders & invoices schema in DBeaver", "sequence": 1, "completed": false },
+            { "title": "Build typed CRUD endpoints with FastAPI + Pydantic validation", "sequence": 2, "completed": false },
+            { "title": "Write SQL window-function analytics endpoints", "sequence": 3, "completed": false },
+            { "title": "Create & export full Postman collection with env variables & assertions", "sequence": 4, "completed": false },
+            { "title": "Add pytest API integration tests and push to GitHub", "sequence": 5, "completed": false }
+        ]
+    },
+    {
+        "id": "proj_doc_cicd",
+        "name": "Containerized AI Invoice Extractor + CI/CD",
+        "description": "Stage 1 (Month 3-4): Vision LLM PDF-to-JSON extraction API packaged in Docker with automated GitHub Actions lint, pytest, and build pipeline.",
+        "status": "Planning",
+        "priority": "P0 - Critical",
+        "progress": 0,
+        "github_url": "https://github.com/Irshad18/ai-invoice-extractor",
+        "live_url": "",
+        "primary_skills": ["python", "fastapi", "llm_apis", "local_ai", "docker", "cicd"],
+        "tasks": [
+            { "title": "Build Vision LLM / Gemini + Ollama structured JSON PDF extractor", "sequence": 1, "completed": false },
+            { "title": "Validate extracted invoice fields against PostgreSQL rules", "sequence": 2, "completed": false },
+            { "title": "Write multi-stage Dockerfile & docker-compose stack", "sequence": 3, "completed": false },
+            { "title": "Configure GitHub Actions CI/CD workflow (ruff + pytest + docker build)", "sequence": 4, "completed": false },
+            { "title": "Connect n8n webhook notification for exception routing", "sequence": 5, "completed": false }
+        ]
+    },
+    {
+        "id": "proj_web_product",
+        "name": "Client Website & Micro-Product Launch",
+        "description": "Stage 2 (Income Track): Ship responsive client website or niche AI back-office micro-product with Next.js, Tailwind, Supabase & Vercel CI/CD.",
+        "status": "In Progress",
+        "priority": "P2 - Medium",
+        "progress": 0,
+        "github_url": "https://github.com/Irshad18",
+        "live_url": "",
+        "primary_skills": ["web_shipping", "cicd", "n8n"],
+        "tasks": [
+            { "title": "Define scope, wireframes & target audience/client brief", "sequence": 1, "completed": false },
+            { "title": "Build responsive UI with Next.js + Tailwind CSS", "sequence": 2, "completed": false },
+            { "title": "Connect Supabase PostgreSQL / forms & auth if needed", "sequence": 3, "completed": false },
+            { "title": "Deploy live on Vercel with automated GitHub CI/CD previews", "sequence": 4, "completed": false },
+            { "title": "Deliver to client / onboard first users & collect feedback", "sequence": 5, "completed": false }
         ]
     }
 ];

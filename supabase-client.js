@@ -871,7 +871,7 @@
         // ----------------------------------------------------
         async getWeeklyMetrics(daysRange = 7) {
             await this.ensureInitialized();
-            const sessions = await this.getLearningSessions(150);
+            const sessions = await this.getLearningSessions(daysRange > 90 ? 600 : 150);
             const now = new Date();
 
             const daysMap = new Map();
