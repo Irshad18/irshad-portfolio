@@ -736,8 +736,7 @@
                     <span class="prio-filter-label">Focus Stage:</span>
                     <button class="stage-filter-btn active" data-stage="stage1" type="button">🔥 Stage 1: Job Sprint (M1–M4.5)</button>
                     <button class="stage-filter-btn" data-stage="stage2" type="button">🚀 Stage 2: Websites &amp; Scale (M5–M8)</button>
-                    <button class="stage-filter-btn" data-stage="office" type="button">🏢 Office / RPA Archive</button>
-                    <button class="stage-filter-btn" data-stage="all" type="button">All Skills</button>
+                    <button class="stage-filter-btn" data-stage="all" type="button">All Active Skills</button>
                 </div>
 
                 <!-- Priority Filters (P0 - P3) -->
@@ -3056,12 +3055,19 @@
                 'rag', 'vector_databases', 'ai_agents', 'mcp', 'n8n'
             ]),
             stage2: new Set([
-                'web_shipping', 'cloud', 'system_design', 'ai_security', 'data_science'
-            ]),
-            office: new Set([
-                'uipath', 'power_automate', 'oracle_sql', 'plsql', 'oracle_apex'
+                'web_shipping', 'cloud', 'system_design', 'ai_security'
             ])
         };
+
+        const COS_ACTIVE_SKILL_IDS = new Set([
+            ...COS_STAGE_SKILLS.stage1,
+            ...COS_STAGE_SKILLS.stage2
+        ]);
+
+        const COS_ACTIVE_PROJECT_IDS = new Set([
+            'proj_toolkit', 'proj_order_api', 'proj_knowledge_asst',
+            'proj_doc_cicd', 'proj_ai_agent', 'proj_web_product'
+        ]);
         let cosCurrentRoute = 'overview';
         let cosCurrentChartDays = 7;
         let cosSelectedSkillForLog = null;
@@ -3461,6 +3467,7 @@
             const allSkills = await window.careerOsEngine.getSkillsWithProgress();
 
             const filtered = allSkills.filter(s => {
+                if (!COS_ACTIVE_SKILL_IDS.has(s.id)) return false;
                 if (cosActiveStage !== 'all' && COS_STAGE_SKILLS[cosActiveStage]) {
                     if (!COS_STAGE_SKILLS[cosActiveStage].has(s.id)) {
                         return false;
@@ -3626,7 +3633,8 @@
             const container = document.getElementById('cosProjectsList');
             if (!container || !window.careerOsEngine) return;
 
-            const projects = await window.careerOsEngine.getProjectsWithTasks();
+            const rawProjects = await window.careerOsEngine.getProjectsWithTasks();
+            const projects = rawProjects.filter(p => COS_ACTIVE_PROJECT_IDS.has(p.id));
 
             container.innerHTML = projects.map(proj => {
                 const isCap = proj.id === 'proj_capstone';

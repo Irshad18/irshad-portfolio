@@ -8,26 +8,6 @@
 
 const SEED_SKILLS = [
     {
-        "id": "uipath",
-        "name": "UiPath",
-        "category": "Automation",
-        "description": "Enterprise robotic process automation, REFramework state machines, Orchestrator queues, Document Understanding, and agentic workflows.",
-        "priority": "P0 - Critical",
-        "current_level": 0,
-        "target_level": 95,
-        "active": true
-    },
-    {
-        "id": "power_automate",
-        "name": "Power Automate",
-        "category": "Automation",
-        "description": "Microsoft cloud and desktop automation flows, connectors, Dataverse integration, and approvals.",
-        "priority": "P2 - Medium",
-        "current_level": 0,
-        "target_level": 60,
-        "active": true
-    },
-    {
         "id": "python",
         "name": "Python",
         "category": "Programming",
@@ -52,36 +32,6 @@ const SEED_SKILLS = [
         "name": "PostgreSQL",
         "category": "Databases",
         "description": "Advanced relational database, JSONB document storage, extensions, full text search, and pgvector embeddings.",
-        "priority": "P1 - High",
-        "current_level": 0,
-        "target_level": 80,
-        "active": true
-    },
-    {
-        "id": "oracle_sql",
-        "name": "Oracle SQL",
-        "category": "Oracle Ecosystem",
-        "description": "Enterprise Oracle SQL dialect, analytic functions, query execution plans, indexes, and optimizer hints.",
-        "priority": "P1 - High",
-        "current_level": 0,
-        "target_level": 85,
-        "active": true
-    },
-    {
-        "id": "plsql",
-        "name": "PL/SQL",
-        "category": "Oracle Ecosystem",
-        "description": "Procedural database programming in Oracle, packages, stored procedures, functions, cursors, and bulk processing.",
-        "priority": "P1 - High",
-        "current_level": 0,
-        "target_level": 80,
-        "active": true
-    },
-    {
-        "id": "oracle_apex",
-        "name": "Oracle APEX",
-        "category": "Oracle Ecosystem",
-        "description": "Low-code enterprise web applications on Oracle database, Interactive Grids, ORDS REST Data Sources, and AI capabilities.",
         "priority": "P1 - High",
         "current_level": 0,
         "target_level": 80,
@@ -233,16 +183,6 @@ const SEED_SKILLS = [
         "category": "DevOps & Cloud",
         "description": "Cloud computing fundamentals, compute, object storage, IAM, secrets management, and managed databases.",
         "priority": "P1 - High",
-        "current_level": 0,
-        "target_level": 75,
-        "active": true
-    },
-    {
-        "id": "data_science",
-        "name": "Data Science",
-        "category": "Data Science",
-        "description": "Applied statistics, pandas data transformation, exploratory analysis, regression, classification, and machine learning.",
-        "priority": "P2 - Medium",
         "current_level": 0,
         "target_level": 75,
         "active": true
@@ -5120,7 +5060,7 @@ const SEED_PROJECTS = [
         "status": "In Development",
         "priority": "P0 - Critical",
         "progress": 45,
-        "github_url": "https://github.com/irshadkohli/python-automation-toolkit",
+        "github_url": "https://github.com/Irshad18/python-automation-toolkit",
         "live_url": "",
         "primary_skills": [
             "python",
@@ -5157,56 +5097,13 @@ const SEED_PROJECTS = [
         ]
     },
     {
-        "id": "proj_rpa_tower",
-        "name": "RPA Control Tower",
-        "description": "Unified enterprise operational dashboard monitoring UiPath robot clusters, job queue SLAs, and automated exception triaging.",
-        "status": "In Development",
-        "priority": "P0 - Critical",
-        "progress": 40,
-        "github_url": "https://github.com/irshadkohli/rpa-control-tower",
-        "live_url": "",
-        "primary_skills": [
-            "uipath",
-            "oracle_sql",
-            "oracle_apex",
-            "rest_apis"
-        ],
-        "tasks": [
-            {
-                "title": "Oracle database schema design for robot telemetry & incident audit logs",
-                "sequence": 1,
-                "completed": false
-            },
-            {
-                "title": "UiPath Orchestrator REST API polling service with Bearer token refresh",
-                "sequence": 2,
-                "completed": false
-            },
-            {
-                "title": "Oracle APEX real-time monitoring portal with interactive status charts",
-                "sequence": 3,
-                "completed": false
-            },
-            {
-                "title": "Automated incident escalation and Telegram / Email webhook alerts",
-                "sequence": 4,
-                "completed": false
-            },
-            {
-                "title": "SLA performance prediction model and historical failure trends",
-                "sequence": 5,
-                "completed": false
-            }
-        ]
-    },
-    {
         "id": "proj_knowledge_asst",
-        "name": "Enterprise Knowledge Assistant",
-        "description": "Production RAG microservice with FastAPI, PostgreSQL pgvector embeddings, and citation grounding.",
+        "name": "Enterprise Knowledge Assistant (RAG)",
+        "description": "Stage 1 (Month 3): Production RAG microservice with FastAPI, local Ollama embeddings, PostgreSQL pgvector, and source citations.",
         "status": "In Development",
         "priority": "P0 - Critical",
-        "progress": 30,
-        "github_url": "https://github.com/irshadkohli/enterprise-knowledge-assistant",
+        "progress": 0,
+        "github_url": "https://github.com/Irshad18/enterprise-knowledge-assistant",
         "live_url": "",
         "primary_skills": [
             "python",
@@ -5283,57 +5180,6 @@ const SEED_PROJECTS = [
             },
             {
                 "title": "Evaluation benchmark on 50 historic production incident tickets",
-                "sequence": 5,
-                "completed": false
-            }
-        ]
-    },
-    {
-        "id": "proj_capstone",
-        "name": "Intelligent Automation Platform (Capstone)",
-        "description": "\ud83c\udf1f FLAGSHIP SYNTHESIS: Full-stack convergence of deterministic enterprise RPA execution with multi-agent cognitive reasoning.",
-        "status": "Planning",
-        "priority": "P0 - Critical",
-        "progress": 15,
-        "github_url": "https://github.com/irshadkohli/intelligent-automation-platform",
-        "live_url": "",
-        "primary_skills": [
-            "python",
-            "fastapi",
-            "oracle_apex",
-            "oracle_sql",
-            "postgresql",
-            "rest_apis",
-            "uipath",
-            "llm_fundamentals",
-            "rag",
-            "ai_agents",
-            "docker",
-            "cloud"
-        ],
-        "tasks": [
-            {
-                "title": "System architecture blueprint & component contracts",
-                "sequence": 1,
-                "completed": false
-            },
-            {
-                "title": "FastAPI orchestrator service & PostgreSQL backend",
-                "sequence": 2,
-                "completed": false
-            },
-            {
-                "title": "Multi-agent coordination workflow with state machine",
-                "sequence": 3,
-                "completed": false
-            },
-            {
-                "title": "Enterprise bot connector gateway",
-                "sequence": 4,
-                "completed": false
-            },
-            {
-                "title": "Live interactive telemetry web portal & documentation",
                 "sequence": 5,
                 "completed": false
             }

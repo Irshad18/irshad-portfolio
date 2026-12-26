@@ -116,17 +116,14 @@ const CAREER_OS_DATA = {
     // ----------------------------------------------------
     categories: [
         { id: "all", name: "All Skills" },
-        { id: "automation", name: "Automation" },
         { id: "programming", name: "Programming" },
         { id: "databases", name: "Databases" },
-        { id: "oracle", name: "Oracle Ecosystem" },
         { id: "backend", name: "APIs & Backend" },
         { id: "genai", name: "Generative AI" },
         { id: "rag", name: "RAG" },
         { id: "ai_agents", name: "AI Agents" },
         { id: "software_eng", name: "Software Engineering" },
         { id: "devops", name: "DevOps & Cloud" },
-        { id: "datascience", name: "Data Science" },
         { id: "ai_security", name: "AI Security" }
     ],
 
