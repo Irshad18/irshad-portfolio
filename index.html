@@ -705,16 +705,30 @@
             </div>
 
             <!-- ============================================
-                 MODULE 4: 11-CATEGORY SKILL MATRIX (HOW GOOD I AM)
+                 UNIFIED 6-MONTH ROADMAP + SKILL MATRIX
                  ============================================ -->
-            <div class="cos-skill-matrix-section" id="cos-skills">
+            <div class="cos-roadmap-phases-section" id="cos-roadmap-phases">
+                <div class="cos-sub-header">
+                    <span class="cos-kicker">UNIFIED 2-STAGE ROADMAP</span>
+                    <h3>6-Month Mastery Plan (Click Any Month to Filter Skills)</h3>
+                    <p class="cos-sub-desc">
+                        Stage 1 (Months 1–4.5): Agentic AI &amp; Automation Job Sprint. Stage 2 (Months 5–8): Client Websites, Micro-Product &amp; Senior Scale.
+                    </p>
+                </div>
+
+                <div class="cos-phases-grid" id="cosPhasesGrid">
+                    <!-- Populated dynamically from CAREER_OS_DATA.roadmap -->
+                </div>
+            </div>
+
+            <div class="cos-skill-matrix-section" id="cos-skills" style="margin-top: 2rem;">
                 <div class="cos-sub-header">
                     <div class="matrix-header-flex">
                         <div>
-                            <span class="cos-kicker">SKILLS ASSESSMENT & GAP ANALYSIS</span>
-                            <h3>Comprehensive Skill Matrix</h3>
+                            <span class="cos-kicker">SKILLS &amp; TOPIC CHECKLISTS</span>
+                            <h3>Active Skill Matrix</h3>
                             <p class="cos-sub-desc">
-                                Evidence-based skill levels across 11 technical & professional categories. Click any card to inspect its learning checklist and projects.
+                                Click any Month card above to filter by month, or click any skill card below to open its interactive topic checklist.
                             </p>
                         </div>
                         <div class="matrix-search-box">
@@ -724,7 +738,7 @@
                     </div>
                 </div>
 
-                <!-- Category Filters (11 Categories) -->
+                <!-- Category Filters -->
                 <div class="cos-category-tabs-scroll">
                     <div class="cos-cat-tabs" id="cosCategoryTabs">
                         <!-- Rendered dynamically from CAREER_OS_DATA.categories -->
@@ -752,23 +766,6 @@
                 <!-- Skills Cards Grid -->
                 <div class="cos-skills-grid" id="cosSkillsGrid">
                     <!-- Populated dynamically by JavaScript -->
-                </div>
-            </div>
-
-            <!-- ============================================
-                 MODULE 5: 6-PHASE CAREER ROADMAP (WHAT TO LEARN)
-                 ============================================ -->
-            <div class="cos-roadmap-phases-section" id="cos-roadmap-phases">
-                <div class="cos-sub-header">
-                    <span class="cos-kicker">STRUCTURED LEARNING ROADMAP</span>
-                    <h3>6-Phase Evolution Architecture</h3>
-                    <p class="cos-sub-desc">
-                        A structured curriculum taking enterprise automation from fundamental programming to production intelligent agent swarms.
-                    </p>
-                </div>
-
-                <div class="cos-phases-grid" id="cosPhasesGrid">
-                    <!-- Populated dynamically from CAREER_OS_DATA.roadmap -->
                 </div>
             </div>
 
@@ -3043,7 +3040,17 @@
         // CAREER OS 2.0: PERSISTENT CONTROLLER & ROUTER
         // ============================================
         let cosActiveStage = 'stage1';
+        let cosActivePhase = null;
         let cosActiveCategory = 'all';
+
+        const COS_PHASE_SKILLS = {
+            1: new Set(['python', 'git', 'testing']),
+            2: new Set(['sql', 'postgresql', 'rest_apis', 'postman', 'fastapi']),
+            3: new Set(['llm_fundamentals', 'prompt_engineering', 'llm_apis', 'local_ai', 'rag', 'vector_databases', 'mcp']),
+            4: new Set(['ai_agents', 'n8n', 'docker', 'cicd']),
+            5: new Set(['web_shipping']),
+            6: new Set(['cloud', 'system_design', 'ai_security'])
+        };
         let cosActivePriority = 'all';
         let cosSearchQuery = '';
 
@@ -3468,7 +3475,9 @@
 
             const filtered = allSkills.filter(s => {
                 if (!COS_ACTIVE_SKILL_IDS.has(s.id)) return false;
-                if (cosActiveStage !== 'all' && COS_STAGE_SKILLS[cosActiveStage]) {
+                if (cosActivePhase && COS_PHASE_SKILLS[cosActivePhase]) {
+                    if (!COS_PHASE_SKILLS[cosActivePhase].has(s.id)) return false;
+                } else if (cosActiveStage !== 'all' && COS_STAGE_SKILLS[cosActiveStage]) {
                     if (!COS_STAGE_SKILLS[cosActiveStage].has(s.id)) {
                         return false;
                     }
@@ -3556,9 +3565,11 @@
 
         function resetCosFilters() {
             cosActiveStage = 'all';
+            cosActivePhase = null;
             cosActiveCategory = 'all';
             cosActivePriority = 'all';
             cosSearchQuery = '';
+            renderCosRoadmapPhases();
             const searchInput = document.getElementById('cosSkillSearchInput');
             if (searchInput) searchInput.value = '';
 
@@ -3591,9 +3602,11 @@
 
             document.querySelectorAll('.stage-filter-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
+                    cosActivePhase = null;
                     document.querySelectorAll('.stage-filter-btn').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     cosActiveStage = btn.dataset.stage;
+                    renderCosRoadmapPhases();
                     renderCosSkills();
                 });
             });
@@ -3608,13 +3621,24 @@
             });
         }
 
+        function selectCosPhaseFilter(phaseNum) {
+            cosActivePhase = (cosActivePhase === phaseNum) ? null : phaseNum;
+            renderCosRoadmapPhases();
+            renderCosSkills();
+            const skillsEl = document.getElementById('cos-skills');
+            if (cosActivePhase && skillsEl) {
+                skillsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
         function renderCosRoadmapPhases() {
             const container = document.getElementById('cosPhasesGrid');
             if (!container || !CAREER_OS_DATA.roadmap) return;
 
             container.innerHTML = CAREER_OS_DATA.roadmap.map(phase => {
+                const isSelected = cosActivePhase === phase.phase;
                 return `
-                    <div class="phase-card">
+                    <div class="phase-card phase-clickable ${isSelected ? 'phase-selected' : ''}" onclick="selectCosPhaseFilter(${phase.phase})">
                         <div class="phase-card-header">
                             <div class="phase-num-pill">PHASE ${phase.phase}</div>
                             <span class="phase-status-pill ${phase.badgeClass}">${escapeHtml(phase.badge)}</span>
